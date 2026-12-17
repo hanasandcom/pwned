@@ -46,6 +46,8 @@ Compose binds port `8099` to host loopback and attaches the service to the priva
 
 The standard command serves `compact-inventory/master.pwnidx` plus the disjoint source overlay at `compact-inventory/deduplicated/sources.pwnidx`. These large data files must exist before the service starts. See [`scripts/compact-inventory.md`](scripts/compact-inventory.md) for their format, verification, and maintenance procedures.
 
+Deploy this service independently from the Hanasand website and API by running `./deploy.sh` from the production checkout on Inspur. The script updates this repository's `main` branch, recreates only the `pwned-index` Compose service, and checks `/health` and the prefix-range response contract. It does not read website/API release markers or restart consumer services. Consumers depend on the stable private HTTP contract above, not a particular consumer release.
+
 ## Data and operations
 
 The compact index stores SHA-1 hashes in prefix-addressable blocks. The primary index and source overlay preserve source-file catalogs so responses can report the record's source. Input data is converted and verified before it is served; the runtime opens indexes read-only and does not modify them.
