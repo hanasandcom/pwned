@@ -8,8 +8,8 @@ test "$(git branch --show-current)" = main || {
     echo "Deploy Pwned from main only." >&2
     exit 1
 }
-test -z "$(git status --porcelain=v1)" || {
-    echo "Deploy Pwned from a clean checkout." >&2
+git diff --quiet && git diff --cached --quiet || {
+    echo "Deploy Pwned only when tracked files are clean." >&2
     exit 1
 }
 git pull --ff-only origin main
