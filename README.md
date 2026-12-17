@@ -37,14 +37,14 @@ This protocol provides prefix-based disclosure, not private set intersection. Ke
 The index files are generated and maintained separately; they are not included in this source checkout. With the index files available at the configured paths and the external `hanasand_hanasandnet` Docker network present, start the service from this directory:
 
 ```sh
-docker compose -f compose.prefix.yml up -d
+PWNED_DATA_DIR=./compact-inventory docker compose -f compose.prefix.yml up -d
 curl -fsS http://127.0.0.1:8099/health
 curl -sS -D - -o /tmp/pwned-range.bin http://127.0.0.1:8099/range/5BAA6
 ```
 
 Compose binds port `8099` to host loopback and attaches the service to the private application network. The container runs read-only with dropped Linux capabilities, no privilege escalation, bounded memory and CPU, and read-only index mounts. Its stable network/container name is `pwned`.
 
-The standard command serves `compact-inventory/master.pwnidx` plus the disjoint source overlay at `compact-inventory/deduplicated/sources.pwnidx`. These large data files must exist before the service starts. See [`scripts/compact-inventory.md`](scripts/compact-inventory.md) for their format, verification, and maintenance procedures.
+Compose reads the master index and source overlay from `PWNED_DATA_DIR` (default `./compact-inventory`). These large data files must exist before the service starts. The production deploy defaults this setting to the existing `hashes/` data directory, so index files stay outside the code release. See [`scripts/compact-inventory.md`](scripts/compact-inventory.md) for the file format, verification, and maintenance procedures.
 
 Deploy this service independently from the Hanasand website and API by running `./deploy.sh` from the production checkout on Inspur. The script updates this repository's `main` branch, recreates only the `pwned` Compose service, and checks `/health` and the prefix-range response contract. It does not read website/API release markers or restart consumer services. Consumers depend on the stable private HTTP contract above, not a particular consumer release.
 

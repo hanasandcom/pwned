@@ -16,8 +16,8 @@ services:
     command: [python3, /app/serve-compact-index.py, /inventory/master.pwnidx, --overlay, /inventory/sources.pwnidx, --host, 0.0.0.0, --port, "8099"]
     volumes:
       - ./scripts:/app:ro
-      - ./compact-inventory/master.pwnidx:/inventory/master.pwnidx:ro
-      - ./compact-inventory/deduplicated/sources.pwnidx:/inventory/sources.pwnidx:ro
+      - ${PWNED_DATA_DIR:-./compact-inventory}/master.pwnidx:/inventory/master.pwnidx:ro
+      - ${PWNED_DATA_DIR:-./compact-inventory}/deduplicated/sources.pwnidx:/inventory/sources.pwnidx:ro
     ports:
       - "127.0.0.1:8099:8099"
     networks: [hanasand]

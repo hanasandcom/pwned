@@ -14,11 +14,13 @@ git diff --quiet && git diff --cached --quiet || {
 }
 git pull --ff-only ssh://git@git.hanasand.com/hanasandcom/pwned.git main
 
-test -s compact-inventory/master.pwnidx || {
+PWNED_DATA_DIR=${PWNED_DATA_DIR:-$repo_dir/hashes}
+export PWNED_DATA_DIR
+test -s "$PWNED_DATA_DIR/master.pwnidx" || {
     echo "The production master index is missing." >&2
     exit 1
 }
-test -s compact-inventory/deduplicated/sources.pwnidx || {
+test -s "$PWNED_DATA_DIR/deduplicated/sources.pwnidx" || {
     echo "The production source overlay is missing." >&2
     exit 1
 }
