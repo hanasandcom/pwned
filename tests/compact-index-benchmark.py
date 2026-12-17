@@ -21,7 +21,7 @@ def percentiles(values):
 
 
 root = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(tempfile.gettempdir())
-with tempfile.TemporaryDirectory(prefix='pwned-index-benchmark-', dir=root) as directory:
+with tempfile.TemporaryDirectory(prefix='pwned-benchmark-', dir=root) as directory:
     # 25,000 entries per prefix models bucket density of ~26 billion hashes.
     # Only 16 buckets are materialized; this is explicitly a sizing prototype.
     buckets, per_bucket = 16, 25000

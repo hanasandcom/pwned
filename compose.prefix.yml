@@ -1,5 +1,5 @@
 services:
-  pwned-index:
+  pwned:
     image: python:3.13-alpine
     container_name: pwned
     user: "1000:1000"

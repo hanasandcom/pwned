@@ -12,7 +12,7 @@ git diff --quiet && git diff --cached --quiet || {
     echo "Deploy Pwned only when tracked files are clean." >&2
     exit 1
 }
-git pull --ff-only origin main
+git pull --ff-only ssh://git@git.hanasand.com/hanasandcom/pwned.git main
 
 test -s compact-inventory/master.pwnidx || {
     echo "The production master index is missing." >&2
@@ -24,7 +24,7 @@ test -s compact-inventory/deduplicated/sources.pwnidx || {
 }
 docker network inspect hanasand_hanasandnet >/dev/null
 docker compose --project-name pwned -f compose.prefix.yml config --quiet
-docker compose --project-name pwned -f compose.prefix.yml up -d --wait pwned-index
+docker compose --project-name pwned -f compose.prefix.yml up -d --wait pwned
 
 health=$(curl --fail --silent --show-error --max-time 5 http://127.0.0.1:8099/health)
 test "$health" = '{"ok":true}' || {

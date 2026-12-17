@@ -144,7 +144,7 @@ occurrence count equals the stored unique count (26,921,656,388). Its original
 checksum/count verification receipt remains authoritative. The finalized and
 remaining overlays are replaced by `deduplicated/sources.pwnidx`. Deploy this
 index through `compose.prefix.yml`, verify the direct reader and live decoder,
-and only then run `retire-rewritten-indexes.py --container pwned-index
+and only then run `retire-rewritten-indexes.py --container pwned
 REPLACEMENT OLD_INDEX... --retire`. Its dry-run default and retirement both check
 the full replacement/source checksums and current container mounts; a durable
 deletion receipt precedes removal of the exact old indexes.
