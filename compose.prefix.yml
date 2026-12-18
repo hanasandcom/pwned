@@ -20,13 +20,13 @@ services:
       - ${PWNED_DATA_DIR:-./compact-inventory}/deduplicated/sources.pwnidx:/inventory/sources.pwnidx:ro
     ports:
       - "127.0.0.1:8099:8099"
-    networks: [hanasand]
+    networks: [pwned-private]
     healthcheck:
       test: [CMD, python3, -c, "import urllib.request; response=urllib.request.urlopen('http://127.0.0.1:8099/health', timeout=2); assert response.read()==b'{\"ok\":true}'"]
       interval: 30s
       timeout: 5s
       retries: 3
 networks:
-  hanasand:
+  pwned-private:
     external: true
-    name: hanasand_hanasandnet
+    name: pwned-private

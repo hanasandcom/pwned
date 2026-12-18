@@ -24,7 +24,9 @@ test -s "$PWNED_DATA_DIR/deduplicated/sources.pwnidx" || {
     echo "The production source overlay is missing." >&2
     exit 1
 }
-docker network inspect hanasand_hanasandnet >/dev/null
+if ! docker network inspect pwned-private >/dev/null 2>&1; then
+    docker network create --driver bridge --internal pwned-private >/dev/null
+fi
 docker compose --project-name pwned -f compose.prefix.yml config --quiet
 docker compose --project-name pwned -f compose.prefix.yml up -d --wait pwned
 
