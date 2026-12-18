@@ -25,7 +25,8 @@ test -s "$PWNED_DATA_DIR/deduplicated/sources.pwnidx" || {
     exit 1
 }
 if ! docker network inspect pwned-private >/dev/null 2>&1; then
-    docker network create --driver bridge --internal pwned-private >/dev/null
+    PWNED_NETWORK_SUBNET=${PWNED_NETWORK_SUBNET:-10.250.2.0/24}
+    docker network create --driver bridge --internal --subnet "$PWNED_NETWORK_SUBNET" pwned-private >/dev/null
 fi
 docker compose --project-name pwned -f compose.prefix.yml config --quiet
 docker compose --project-name pwned -f compose.prefix.yml up -d --wait pwned
