@@ -39,11 +39,11 @@ The index files are generated and maintained separately; they are not included i
 ```sh
 docker network create --driver bridge --internal --subnet "${PWNED_NETWORK_SUBNET:-10.250.2.0/24}" pwned-private
 PWNED_DATA_DIR=./compact-inventory docker compose -f compose.prefix.yml up -d
-curl -fsS http://127.0.0.1:8099/health
-curl -sS -D - -o /tmp/pwned-range.bin http://127.0.0.1:8099/range/5BAA6
+docker exec pwned python3 -c 'import urllib.request; print(urllib.request.urlopen("http://127.0.0.1:8099/health").read().decode())'
+docker exec pwned python3 -c 'import urllib.request; response=urllib.request.urlopen("http://127.0.0.1:8099/range/5BAA6"); print(response.status, response.headers.get_content_type())'
 ```
 
-Compose binds port `8099` to host loopback and attaches the service to its own private Docker network, `pwned-private`. The deploy script creates that network if needed, defaulting to `10.250.2.0/24`; set `PWNED_NETWORK_SUBNET` if that range is already in use. Consumers join it independently and call the stable service name `pwned`; the service does not depend on the website or API Docker networks. The container runs read-only with dropped Linux capabilities, no privilege escalation, bounded memory and CPU, and read-only index mounts.
+Compose keeps port `8099` private inside its own Docker network, `pwned-private`. The deploy script creates that network if needed, defaulting to `10.250.2.0/24`; set `PWNED_NETWORK_SUBNET` if that range is already in use. Consumers join it independently and call the stable service name `pwned`; the service does not depend on the website or API Docker networks. The container runs read-only with dropped Linux capabilities, no privilege escalation, bounded memory and CPU, and read-only index mounts. The host does not publish the endpoint; local checks run inside the container.
 
 Compose reads the master index and source overlay from `PWNED_DATA_DIR` (default `./compact-inventory`). These large data files must exist before the service starts. The production deploy defaults this setting to the existing `hashes/` data directory, so index files stay outside the code release. See [`scripts/compact-inventory.md`](scripts/compact-inventory.md) for the file format, verification, and maintenance procedures.
 
